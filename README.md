@@ -1,6 +1,6 @@
 <div align="center">
 
-# Yuvraj Bondada
+# Yuvaraj Bondada
 
 **AI engineer building RAG systems, satellite tech, and full-stack products**
 
