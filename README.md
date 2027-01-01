@@ -1,12 +1,14 @@
 <div align="center">
 
-# Yuvaraj Bondada
+# Yuvaraju Bondada
 
-**AI engineer building RAG systems, satellite tech, and full-stack products**
+**AI/ML engineer working on satellite imagery, LLM inference and grounded AI apps**
 
 Visakhapatnam, India · Founder of Akasha, post-quantum authentication for satellite links
 
-[Portfolio](https://astroyuvinut.github.io/) · [LinkedIn](https://linkedin.com/in/yuvaraju-bondada-020667326) · [LeetCode](https://leetcode.com/u/astroyuvinut/)
+[Portfolio](https://astroyuvinut.github.io/) · [LinkedIn](https://linkedin.com/in/yuvaraju-bondada-020667326) · [LeetCode](https://leetcode.com/u/astroyuvinut/) · [Email](mailto:yuvarajubondada111@gmail.com)
+
+**Open to AI/ML, computer vision and satellite data internships**
 
 </div>
 
@@ -14,22 +16,62 @@ Visakhapatnam, India · Founder of Akasha, post-quantum authentication for satel
 
 ## About
 
-- I build retrieval systems, decision engines, and orbital-mechanics tooling. Mostly Python and TypeScript, mostly shipped end to end rather than left in a notebook.
-- Founder of **Akasha**, early-stage research on post-quantum authentication for bandwidth-limited satellite links.
-- AI/ML engineering intern at **Sprintm** (2024 to 2025).
-- Third year B.Tech CSE (AI) at KIET Kakinada, JNTUK, graduating May 2028. Competitive programmer, freelance on Fiverr.
-- Currently exploring: vector retrieval at scale, post-quantum cryptography, and real-time server-authoritative architectures.
+I'm a third-year B.Tech CSE (AI) student at KIET Kakinada, graduating in May 2028. My long-term goal is to work where AI meets space: satellite imagery, onboard intelligence and planetary exploration.
 
-## Featured Projects
+I like building things from the ground up, then measuring them honestly. I start with a simple baseline, test on data the model has never seen, and write down where it fails.
+
+## Main Projects
+
+### [CloudProof](https://github.com/astroyuvinut/cloudproof): water mapping that works through cloud
+
+Floods happen when it is cloudy, and that is when optical satellites cannot see. CloudProof combines Sentinel-1 radar with Sentinel-2 optical images and measures how much radar helps as cloud cover rises.
+
+| Water IoU, 90 test images | Clear sky | 50% cloud | Full cloud |
+|---|---|---|---|
+| Camera only | 0.84 | 0.71 | 0.00 |
+| Radar only | 0.64 | 0.64 | 0.64 |
+| **Both** | **0.84** | **0.79** | **0.67** |
+
+- Trained 21 U-Net models, with three seeds for every setup.
+- Having radar is not enough. The same model trained without clouds drops to 0.04 under full cloud.
+- Tested on floods in Bolivia and India that were kept out of training. Under full cloud, a simple radar threshold still beats the models there, and the README explains why.
+
+`PyTorch` `Rasterio` `ONNX` `Sentinel-1` `Sentinel-2`
+
+### [minillm](https://github.com/astroyuvinut/minillm): an LLM inference engine from scratch
+
+My own implementation of Qwen2.5-0.5B with a paged KV cache, continuous batching, prefix caching and an OpenAI-compatible streaming server. It runs on one 8 GB laptop GPU.
+
+- **6,512 tokens per second** with 64 concurrent requests, 9.9x static batching on the same model code.
+- INT8 weights go from 942 MB to 473 MB, and perplexity rises by only 0.2%.
+- Greedy output matches Hugging Face token for token, including under batching and preemption.
+
+`PyTorch` `Triton` `CUDA` `FastAPI`
+
+## More Projects
 
 | Project | What it does | Stack |
 |---|---|---|
-| **[WarehouseOS](https://github.com/astroyuvinut/warehouseos)** | Operations decision engine that scores orders, allocates scarce inventory without breaking picked work, and optimizes pick routes. Cuts walking distance 42% against a FIFO baseline on the seeded dataset, 62% at 200 orders. Every decision is audited and explained. | Next.js, TypeScript, SQLite, SSE |
-| **[ReelRAG](https://github.com/astroyuvinut/ReelRAG)** | Side-by-side RAG chatbot for comparing two videos. Local BGE-small embeddings and ChromaDB, so retrieval costs nothing. Streams cited answers down to the source chunk. | FastAPI, React, LangChain, Gemini, ChromaDB |
-| **[Satellite Pass Predictor](https://github.com/astroyuvinut/astro--the-space-expo)** | Computes when a given satellite will be overhead and visible from your coordinates, using live TLE data from Celestrak. | Python, Skyfield, NumPy, Streamlit |
-| **[BLEACH](https://github.com/astroyuvinut/BLEACH)** | ChatGPT-style chat app with automatic Gemini to Groq failover. Falls back on timeouts, rate limits and 5xx, not on malformed requests. | React, Node, Express, Prisma, PostgreSQL |
+| **[ReelRAG](https://github.com/astroyuvinut/ReelRAG)** | Compares two videos and answers questions using only their transcripts, citing the source chunk behind each answer. | FastAPI, React, LangChain, Gemini, ChromaDB |
+| **[Satellite Pass Predictor](https://github.com/astroyuvinut/astro--the-space-expo)** | Computes when a satellite will be overhead and visible from your coordinates, using live TLE data from Celestrak. | Python, Skyfield, NumPy, Streamlit |
+| **[WarehouseOS](https://github.com/astroyuvinut/warehouseos)** | Scores orders, allocates scarce inventory and optimizes pick routes. Cuts walking distance 42% against a FIFO baseline on the seeded dataset, 62% at 200 orders. | Next.js, TypeScript, SQLite, SSE |
+| **[BLEACH](https://github.com/astroyuvinut/BLEACH)** | Chat app that switches from Gemini to Groq on timeouts, rate limits and server errors. | React, Node, Express, Prisma, PostgreSQL |
+| **[Space Explorer](https://github.com/astroyuvinut/space-explorer)** | Toolkit for orbit dynamics, astrophysics simulation and exoplanet habitability analysis. | Python, NumPy, SciPy |
 | **[Gauss Elimination Simulator](https://github.com/astroyuvinut/gauss-elimination-simulator)** | Watch Gauss-Jordan row operations play out on three planes in 3D. | Python, Manim, Gradio |
-| **[Space Explorer](https://github.com/astroyuvinut/space-explorer)** | Modular toolkit for orbit dynamics, astrophysics simulation and exoplanet habitability analysis. | Python, NumPy, SciPy |
+
+## Open Source
+
+**[MOSIP](https://github.com/mosip/registration)**, an open-source digital identity platform. Two pull requests with tests, under review:
+
+- [#2455](https://github.com/mosip/registration/pull/2455): keeps the Kafka consumer polling and resumes paused partitions after a failed poll, record or commit.
+- [#2453](https://github.com/mosip/registration/pull/2453): fixes an ActiveMQ health check that reported a healthy queue as down after the first call.
+
+## Experience
+
+- **Winter Intern, RCTS, IIIT Hyderabad** (Dec 2026 to Jan 2027). Building Stockcast, an early-warning system for blood shortages, on simulated data.
+- **Junior Developer, C4GT K-Hub** (2026 to present). Deployed the College Engagement Dashboard end to end with React, Node.js and MongoDB.
+- **AI/ML Engineering Intern, Sprintm** (2024 to 2025).
+- Freelance developer on Fiverr, and competitive programmer.
 
 ## Tech Stack
 
@@ -45,6 +87,10 @@ Visakhapatnam, India · Founder of Akasha, post-quantum authentication for satel
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
+![ONNX](https://img.shields.io/badge/ONNX-005CED?style=flat-square&logo=onnx&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
+![CUDA](https://img.shields.io/badge/CUDA-76B900?style=flat-square&logo=nvidia&logoColor=white)
 ![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6B6B?style=flat-square)
 
 **Backend**  
@@ -73,7 +119,7 @@ Visakhapatnam, India · Founder of Akasha, post-quantum authentication for satel
 
 ## Currently
 
-Building **Akasha**. Open to AI/ML and full-stack engineering internships.
+Building **Akasha**, early-stage research on post-quantum authentication for bandwidth-limited satellite links.
 
 ## Connect
 
