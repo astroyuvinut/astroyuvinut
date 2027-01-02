@@ -70,7 +70,7 @@ My own implementation of Qwen2.5-0.5B with a paged KV cache, continuous batching
 
 - **Winter Intern, RCTS, IIIT Hyderabad** (Dec 2026 to Jan 2027). Building Stockcast, an early-warning system for blood shortages, on simulated data.
 - **Junior Developer, C4GT K-Hub** (2026 to present). Deployed the College Engagement Dashboard end to end with React, Node.js and MongoDB.
-- **AI/ML Engineering Intern, Sprintm** (2024 to 2025).
+- **AI/ML Engineering Intern, Sprintm** (2025).
 - Freelance developer on Fiverr, and competitive programmer.
 
 ## Tech Stack
